@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Snake Nokia">
+  <meta name="theme-color" content="#141414">
+  <meta name="description" content="Snake estilo Nokia para iPhone. Elige velocidad o crecimiento sin control.">
+  <title>Snake Nokia</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <style>
+    :root {
+      --bg: #141414;
+      --body: #1c1c1c;
+      --lcd: #9aaa68;
+      --lcd-dark: #1e2a10;
+      --lcd-mid: #5c6b38;
+      --lcd-shadow: #7e8c52;
+      --safe-t: env(safe-area-inset-top, 0px);
+      --safe-b: env(safe-area-inset-bottom, 0px);
+      --safe-l: env(safe-area-inset-left, 0px);
+      --safe-r: env(safe-area-inset-right, 0px);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--lcd-dark);
+      font-family: "Courier New", Courier, ui-monospace, monospace;
+      overflow: hidden;
+      touch-action: none;
+      overscroll-behavior: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+    body {
+      padding: var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l);
+    }
+    #app {
+      height: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      padding: 8px 14px 6px;
+    }
+    h1 {
+      margin: 0;
+      text-align: center;
+      letter-spacing: 0.35em;
+      font-size: 1.7rem;
+      color: var(--lcd);
+    }
+    .sub {
+      text-align: center;
+      color: #8a8a8a;
+      font-size: 0.8rem;
+      margin: 2px 0 10px;
+      letter-spacing: 0.08em;
+    }
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--lcd);
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      padding: 0 4px 6px;
+    }
+    .hud b { font-weight: 700; }
+    .screen {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .lcd-wrap {
+      position: relative;
+      background: var(--lcd);
+      border-radius: 8px;
+      box-shadow: inset 0 0 0 3px #6f7d48, inset 0 0 28px rgba(30,42,16,0.18);
+      padding: 8px;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      touch-action: none;
+      image-rendering: pixelated;
+    }
+    .overlay {
+      position: absolute;
+      inset: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: rgba(154, 170, 104, 0.92);
+      color: var(--lcd-dark);
+      padding: 12px;
+    }
+    .overlay.hidden { display: none; }
+    .overlay h2 {
+      margin: 0 0 8px;
+      letter-spacing: 0.2em;
+      font-size: 1.25rem;
+    }
+    .overlay p { margin: 0 0 14px; font-size: 0.95rem; }
+    .menu-btns, .overlay-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: min(320px, 100%);
+    }
+    button {
+      font-family: inherit;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border: 2px solid var(--lcd-dark);
+      background: var(--lcd-dark);
+      color: var(--lcd);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      touch-action: manipulation;
+    }
+    button:active { transform: scale(0.98); filter: brightness(1.15); }
+    .menu-btns button {
+      text-align: left;
+      line-height: 1.25;
+      padding: 14px 16px;
+    }
+    .menu-btns small {
+      display: block;
+      font-weight: 400;
+      opacity: 0.85;
+      margin-top: 4px;
+      letter-spacing: 0;
+      font-size: 0.78rem;
+    }
+    .row-btns { display: flex; gap: 8px; width: min(320px, 100%); }
+    .row-btns button { flex: 1; }
+    .pad {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: 1fr 1fr 1fr;
+      gap: 8px;
+      width: min(280px, 70vw);
+      margin: 10px auto 4px;
+      aspect-ratio: 1 / 0.85;
+      flex: 0 0 auto;
+    }
+    .pad button {
+      background: #2a2a2a;
+      color: var(--lcd);
+      border-color: #3a3a3a;
+      font-size: 1.4rem;
+      min-height: 56px;
+      border-radius: 14px;
+    }
+    .pad .up { grid-column: 2; grid-row: 1; }
+    .pad .left { grid-column: 1; grid-row: 2; }
+    .pad .pause { grid-column: 2; grid-row: 2; font-size: 0.75rem; letter-spacing: 0.08em; }
+    .pad .right { grid-column: 3; grid-row: 2; }
+    .pad .down { grid-column: 2; grid-row: 3; }
+    footer {
+      text-align: center;
+      color: #666;
+      font-size: 0.72rem;
+      padding: 2px 0 0;
+      letter-spacing: 0.12em;
+    }
+    #menu { display: flex; flex-direction: column; height: 100%; }
+    #menu .lcd-wrap { flex: 1; }
+    #game { display: none; flex-direction: column; height: 100%; }
+    #game.on { display: flex; }
+    #menu.off { display: none; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <section id="menu">
+      <h1>SNAKE</h1>
+      <div class="sub">Estilo Nokia</div>
+      <div class="lcd-wrap">
+        <div class="overlay" style="position:relative;inset:auto;width:100%;background:transparent;">
+          <div class="menu-btns">
+            <button type="button" id="btn-vel" aria-label="Modo velocidad">
+              1 · Velocidad
+              <small>Cada 5 comidas sube de nivel y va más rápida.</small>
+              <small id="rec-vel">Récord: 0</small>
+            </button>
+            <button type="button" id="btn-crec" aria-label="Modo crecimiento sin control">
+              2 · Crecimiento sin control
+              <small>Crece sola todo el rato, a velocidad fija.</small>
+              <small id="rec-crec">Récord: 0</small>
+            </button>
+          </div>
+        </div>
+      </div>
+      <footer>v1.0.0</footer>
+    </section>
+
+    <section id="game">
+      <div class="hud">
+        <span>PTS <b id="score">0</b></span>
+        <span id="level-wrap">NIV <b id="level">1</b></span>
+        <span>REC <b id="best">0</b></span>
+      </div>
+      <div class="lcd-wrap" id="board-wrap">
+        <canvas id="board" width="300" height="340"></canvas>
+        <div id="pause-ov" class="overlay hidden">
+          <h2>PAUSA</h2>
+          <div class="overlay-btns">
+            <button type="button" id="btn-cont">Continuar</button>
+            <div class="row-btns">
+              <button type="button" id="btn-rein-p">Reiniciar</button>
+              <button type="button" id="btn-menu-p">Menú</button>
+            </div>
+          </div>
+        </div>
+        <div id="over-ov" class="overlay hidden">
+          <h2 id="over-title">SE ACABÓ</h2>
+          <p id="over-msg">Puntos: 0</p>
+          <div class="overlay-btns">
+            <button type="button" id="btn-rein">Reiniciar</button>
+            <button type="button" id="btn-menu">Menú</button>
+          </div>
+        </div>
+      </div>
+      <div class="pad" aria-label="Controles">
+        <button type="button" class="up" data-dir="up" aria-label="Arriba">▲</button>
+        <button type="button" class="left" data-dir="left" aria-label="Izquierda">◀</button>
+        <button type="button" class="pause" id="btn-pause" aria-label="Pausa">II</button>
+        <button type="button" class="right" data-dir="right" aria-label="Derecha">▶</button>
+        <button type="button" class="down" data-dir="down" aria-label="Abajo">▼</button>
+      </div>
+      <footer>v1.0.0</footer>
+    </section>
+  </div>
+  <script src="engine.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var C = window.SnakeCore;
+      var KEYS = { velocidad: "snake-nokia-best-velocidad", crecimiento: "snake-nokia-best-crecimiento" };
+      var canvas = document.getElementById("board");
+      var ctx = canvas.getContext("2d");
+      var menuEl = document.getElementById("menu");
+      var gameEl = document.getElementById("game");
+      var wrap = document.getElementById("board-wrap");
+      var scoreEl = document.getElementById("score");
+      var bestEl = document.getElementById("best");
+      var levelEl = document.getElementById("level");
+      var levelWrap = document.getElementById("level-wrap");
+      var pauseOv = document.getElementById("pause-ov");
+      var overOv = document.getElementById("over-ov");
+      var overTitle = document.getElementById("over-title");
+      var overMsg = document.getElementById("over-msg");
+
+      var state = null;
+      var phase = "menu"; /* menu | play | pause | over */
+      var timer = null;
+      var swipe = null;
+      var cell = 16;
+      var pad = 2;
+
+      function bestOf(mode) {
+        var n = parseInt(localStorage.getItem(KEYS[mode]) || "0", 10);
+        return isNaN(n) ? 0 : n;
+      }
+      function saveBest(mode, score) {
+        if (score > bestOf(mode)) localStorage.setItem(KEYS[mode], String(score));
+      }
+      function refreshMenuRecords() {
+        document.getElementById("rec-vel").textContent = "Récord: " + bestOf("velocidad");
+        document.getElementById("rec-crec").textContent = "Récord: " + bestOf("crecimiento");
+      }
+      refreshMenuRecords();
+
+      function showMenu() {
+        stopLoop();
+        phase = "menu";
+        state = null;
+        menuEl.classList.remove("off");
+        gameEl.classList.remove("on");
+        pauseOv.classList.add("hidden");
+        overOv.classList.add("hidden");
+        refreshMenuRecords();
+      }
+
+      function startGame(mode) {
+        state = C.create(mode);
+        phase = "play";
+        menuEl.classList.add("off");
+        gameEl.classList.add("on");
+        pauseOv.classList.add("hidden");
+        overOv.classList.add("hidden");
+        levelWrap.style.display = mode === "velocidad" ? "" : "none";
+        updateHud();
+        sizeCanvas();
+        draw();
+        startLoop();
+      }
+
+      function updateHud() {
+        if (!state) return;
+        scoreEl.textContent = String(state.score);
+        levelEl.textContent = String(state.level);
+        bestEl.textContent = String(Math.max(bestOf(state.mode), state.score));
+      }
+
+      function sizeCanvas() {
+        var dpr = window.devicePixelRatio || 1;
+        var maxW = wrap.clientWidth - 16;
+        var maxH = wrap.clientHeight - 16;
+        if (maxW < 80 || maxH < 80) return;
+        var cellW = Math.floor(maxW / C.COLS);
+        var cellH = Math.floor(maxH / C.ROWS);
+        cell = Math.max(8, Math.min(cellW, cellH));
+        var cssW = cell * C.COLS;
+        var cssH = cell * C.ROWS;
+        canvas.style.width = cssW + "px";
+        canvas.style.height = cssH + "px";
+        canvas.width = Math.round(cssW * dpr);
+        canvas.height = Math.round(cssH * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function draw() {
+        var w = C.COLS * cell;
+        var h = C.ROWS * cell;
+        ctx.fillStyle = "#9aaa68";
+        ctx.fillRect(0, 0, w, h);
+        var x, y;
+        ctx.fillStyle = "rgba(30,42,16,0.08)";
+        for (y = 0; y < C.ROWS; y++) {
+          for (x = 0; x < C.COLS; x++) {
+            if ((x + y) % 2 === 0) ctx.fillRect(x * cell, y * cell, cell, cell);
+          }
+        }
+        if (!state) return;
+        if (state.food) {
+          ctx.fillStyle = "#1e2a10";
+          fillCell(state.food.x, state.food.y, 4);
+        }
+        var i;
+        for (i = state.snake.length - 1; i >= 0; i--) {
+          ctx.fillStyle = i === 0 ? "#15200c" : "#1e2a10";
+          fillCell(state.snake[i].x, state.snake[i].y, 1);
+        }
+      }
+
+      function fillCell(gx, gy, inset) {
+        var s = Math.max(1, inset);
+        ctx.fillRect(gx * cell + s, gy * cell + s, cell - s * 2, cell - s * 2);
+      }
+
+      function startLoop() {
+        stopLoop();
+        if (phase !== "play" || !state) return;
+        var ms = C.intervalFor(state.mode, state.level);
+        timer = setTimeout(function () {
+          tick();
+          startLoop();
+        }, ms);
+      }
+      function stopLoop() {
+        if (timer) { clearTimeout(timer); timer = null; }
+      }
+
+      function tick() {
+        if (phase !== "play" || !state) return;
+        C.step(state);
+        updateHud();
+        draw();
+        if (state.won) {
+          endGame(true);
+        } else if (!state.alive) {
+          endGame(false);
+        }
+      }
+
+      function endGame(won) {
+        stopLoop();
+        phase = "over";
+        saveBest(state.mode, state.score);
+        updateHud();
+        overTitle.textContent = won ? "¡GANASTE!" : "SE ACABÓ";
+        overMsg.textContent = "Puntos: " + state.score + "   Récord: " + bestOf(state.mode);
+        overOv.classList.remove("hidden");
+        pauseOv.classList.add("hidden");
+      }
+
+      function pauseGame() {
+        if (phase !== "play") return;
+        phase = "pause";
+        stopLoop();
+        pauseOv.classList.remove("hidden");
+      }
+      function resumeGame() {
+        if (phase !== "pause") return;
+        phase = "play";
+        pauseOv.classList.add("hidden");
+        startLoop();
+      }
+      function restartGame() {
+        if (!state) return;
+        startGame(state.mode);
+      }
+
+      function go(dir) {
+        if (phase === "pause") resumeGame();
+        if (phase !== "play" || !state) return;
+        C.requestDir(state, dir);
+      }
+
+      document.getElementById("btn-vel").addEventListener("click", function () { startGame("velocidad"); });
+      document.getElementById("btn-crec").addEventListener("click", function () { startGame("crecimiento"); });
+      document.getElementById("btn-pause").addEventListener("click", function () {
+        if (phase === "play") pauseGame();
+        else if (phase === "pause") resumeGame();
+      });
+      document.getElementById("btn-cont").addEventListener("click", resumeGame);
+      document.getElementById("btn-rein").addEventListener("click", restartGame);
+      document.getElementById("btn-rein-p").addEventListener("click", restartGame);
+      document.getElementById("btn-menu").addEventListener("click", showMenu);
+      document.getElementById("btn-menu-p").addEventListener("click", showMenu);
+
+      var pads = document.querySelectorAll(".pad button[data-dir]");
+      var p;
+      for (p = 0; p < pads.length; p++) {
+        pads[p].addEventListener("pointerdown", function (ev) {
+          ev.preventDefault();
+          go(this.getAttribute("data-dir"));
+        });
+      }
+
+      function onSwipeStart(ev) {
+        if (ev.touches && ev.touches.length > 1) return;
+        var t = ev.touches ? ev.touches[0] : ev;
+        swipe = { x: t.clientX, y: t.clientY };
+      }
+      function onSwipeEnd(ev) {
+        if (!swipe) return;
+        var t = (ev.changedTouches && ev.changedTouches[0]) || ev;
+        var dx = t.clientX - swipe.x;
+        var dy = t.clientY - swipe.y;
+        swipe = null;
+        if (Math.abs(dx) < 24 && Math.abs(dy) < 24) return;
+        if (Math.abs(dx) > Math.abs(dy)) go(dx > 0 ? "right" : "left");
+        else go(dy > 0 ? "down" : "up");
+      }
+      wrap.addEventListener("touchstart", onSwipeStart, { passive: true });
+      wrap.addEventListener("touchend", onSwipeEnd, { passive: true });
+
+      document.addEventListener("keydown", function (ev) {
+        var k = ev.key;
+        var map = {
+          ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right",
+          w: "up", W: "up", s: "down", S: "down", a: "left", A: "left", d: "right", D: "right"
+        };
+        if (map[k]) {
+          ev.preventDefault();
+          go(map[k]);
+          return;
+        }
+        if (k === " " || k === "p" || k === "P") {
+          ev.preventDefault();
+          if (phase === "play") pauseGame();
+          else if (phase === "pause") resumeGame();
+        }
+        if ((k === "Enter" || k === "r" || k === "R") && phase === "over") restartGame();
+        if (k === "Escape") {
+          if (phase === "play") pauseGame();
+          else if (phase === "pause" || phase === "over") showMenu();
+        }
+      });
+
+      document.addEventListener("touchmove", function (ev) {
+        ev.preventDefault();
+      }, { passive: false });
+
+      document.addEventListener("gesturestart", function (ev) { ev.preventDefault(); });
+      document.addEventListener("dblclick", function (ev) { ev.preventDefault(); });
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden && phase === "play") pauseGame();
+      });
+
+      window.addEventListener("resize", function () {
+        sizeCanvas();
+        draw();
+      });
+      window.addEventListener("orientationchange", function () {
+        setTimeout(function () { sizeCanvas(); draw(); }, 200);
+      });
+    })();
+  </script>
+</body>
+</html>
