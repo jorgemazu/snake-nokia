@@ -1,4 +1,4 @@
-/* Snake Nokia v1.0.0 — lógica pura, usable en el navegador y en Node */
+/* Snake Nokia v1.1.0 — lógica pura, usable en el navegador y en Node */
 (function (root) {
   "use strict";
 
