@@ -189,6 +189,120 @@
     #game { display: none; flex-direction: column; height: 100%; }
     #game.on { display: flex; }
     #menu.off { display: none; }
+
+    /* ===== v1.1.0 · TOP SCORES estilo arcade vectorial ===== */
+    @font-face {
+      font-family: "PressStart2P";
+      src: url(data:font/woff2;base64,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) format("woff2");
+      font-display: swap;
+    }
+    .menu-btns .top-btn { text-align: center; letter-spacing: 0.18em; }
+    .arcade {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: #000;
+      color: #4a8dff;
+      font-family: "PressStart2P", "Courier New", ui-monospace, monospace;
+      text-transform: uppercase;
+      overflow: hidden;
+      padding: calc(var(--safe-t) + 10px) calc(var(--safe-r) + 10px) calc(var(--safe-b) + 8px) calc(var(--safe-l) + 10px);
+      --fs: clamp(10px, 3.5vw, 17px);
+      font-size: var(--fs);
+      line-height: 1.25;
+    }
+    .arcade.hidden { display: none; }
+    .stars { position: absolute; inset: 0; pointer-events: none; }
+    .star {
+      position: absolute;
+      width: 2px; height: 2px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 3px #fff;
+      animation: twinkle 3s ease-in-out infinite;
+    }
+    .star.s1 { width: 1px; height: 1px; box-shadow: none; }
+    @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
+    .arc-inner {
+      position: relative;
+      height: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .neon { text-shadow: 0 0 1px currentColor, 0 0 6px currentColor; }
+    .c-red { color: #ff3a2e; }
+    .c-green { color: #3dff5a; }
+    .c-blue { color: #4a8dff; }
+    .c-yellow { color: #ffe23a; }
+    .blink { animation: blink 1.1s steps(1, end) infinite; }
+    .blink-fast { animation: blink 0.5s steps(1, end) infinite; }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .star, .blink { animation: none; }
+    }
+    .arc-top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .arc-top .arc-mode { font-size: 0.7em; text-align: right; padding-top: 0.2em; }
+    .arc-top .arc-score div + div { margin-top: 0.45em; }
+    .arc-coins { text-align: center; margin: 1.1em 0 0.2em; }
+    .arc-coins div + div { margin-top: 0.7em; }
+    .arc-title { text-align: center; font-size: 1.25em; letter-spacing: 0.12em; margin: 1.1em 0 0.6em; }
+    .arc-tabs { display: flex; justify-content: center; gap: 0.8em; margin-bottom: 0.7em; }
+    .arc-view { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+    .arc-view.hidden { display: none; }
+    .arc-list {
+      list-style: none;
+      margin: 0 auto;
+      padding: 0;
+      width: min(20.5em, 100%);
+    }
+    .arc-list li {
+      display: grid;
+      grid-template-columns: 3em 4.5em 1fr;
+      align-items: baseline;
+      padding: 0.32em 0;
+      white-space: nowrap;
+    }
+    .arc-list .rk { text-align: right; padding-right: 0.9em; }
+    .arc-list .sc { text-align: right; }
+    .arc-list li.empty { opacity: 0.35; }
+    .arc-list li.new { color: #ffe23a; }
+    .arc-spacer { flex: 1 1 auto; min-height: 0.6em; }
+    .arc-btn {
+      font-family: inherit;
+      font-weight: 400;
+      text-transform: uppercase;
+      font-size: 0.72em;
+      letter-spacing: 0.08em;
+      background: transparent;
+      color: inherit;
+      border: 1px solid currentColor;
+      border-radius: 4px;
+      padding: 0.95em 1em;
+      box-shadow: 0 0 6px currentColor, inset 0 0 4px currentColor;
+      text-shadow: 0 0 5px currentColor;
+    }
+    .arc-btn:active { transform: scale(0.97); filter: brightness(1.4); }
+    .arc-tabs .arc-btn { padding: 0.7em 0.8em; font-size: 0.62em; opacity: 0.45; box-shadow: none; }
+    .arc-tabs .arc-btn.on { opacity: 1; box-shadow: 0 0 6px currentColor, inset 0 0 4px currentColor; }
+    .arc-btns { display: flex; gap: 0.8em; justify-content: center; margin: 0.6em 0 0.4em; }
+    .arc-btns .arc-btn { flex: 1; max-width: 12em; }
+    .arc-foot { text-align: center; font-size: 0.62em; margin-top: 0.6em; line-height: 1.7; }
+    .arc-letters { display: flex; justify-content: center; gap: 0.7em; margin: 1.2em 0 0.4em; }
+    .arc-letter {
+      width: 1.6em;
+      font-size: 2.6em;
+      text-align: center;
+      padding-bottom: 0.12em;
+      border-bottom: 2px solid transparent;
+    }
+    .arc-letter.cur { border-bottom-color: currentColor; }
+    .arc-letter.done { color: #4a8dff; }
+    .arc-ctrl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6em; width: min(22em, 100%); margin: 1.2em auto 0.8em; }
+    .arc-ctrl .arc-btn { font-size: 1em; padding: 0.9em 0; }
+    .arc-help { text-align: center; font-size: 0.6em; line-height: 1.9; }
   </style>
 </head>
 <body>
@@ -209,10 +323,11 @@
               <small>Crece sola todo el rato, a velocidad fija.</small>
               <small id="rec-crec">Récord: 0</small>
             </button>
+            <button type="button" id="btn-top" class="top-btn" aria-label="Ver TOP SCORES">TOP SCORES</button>
           </div>
         </div>
       </div>
-      <footer>v1.0.0</footer>
+      <footer>v1.1.0</footer>
     </section>
 
     <section id="game">
@@ -238,6 +353,7 @@
           <p id="over-msg">Puntos: 0</p>
           <div class="overlay-btns">
             <button type="button" id="btn-rein">Reiniciar</button>
+            <button type="button" id="btn-top-over">TOP SCORES</button>
             <button type="button" id="btn-menu">Menú</button>
           </div>
         </div>
@@ -249,14 +365,74 @@
         <button type="button" class="right" data-dir="right" aria-label="Derecha">▶</button>
         <button type="button" class="down" data-dir="down" aria-label="Abajo">▼</button>
       </div>
-      <footer>v1.0.0</footer>
+      <footer>v1.1.0</footer>
     </section>
+
+    <div id="arcade" class="arcade hidden" role="dialog" aria-label="TOP SCORES">
+      <div class="stars" id="stars"></div>
+      <div class="arc-inner">
+        <div class="arc-top">
+          <div class="arc-score neon">
+            <div class="c-red">SCORE</div>
+            <div class="c-green" id="arc-score">0</div>
+          </div>
+          <div class="arc-mode c-green neon" id="arc-mode">VELOCIDAD</div>
+        </div>
+
+        <div class="arc-view" id="arc-table-view">
+          <div class="arc-coins neon">
+            <div class="c-blue">INSERT COINS</div>
+            <div class="c-yellow blink">1 COIN 1 PLAY</div>
+          </div>
+          <div class="arc-title c-red neon">TOP SCORES</div>
+          <div class="arc-tabs c-blue">
+            <button type="button" class="arc-btn" data-tab="velocidad">VELOCIDAD</button>
+            <button type="button" class="arc-btn" data-tab="crecimiento">CRECIMIENTO</button>
+          </div>
+          <ol class="arc-list c-blue neon" id="arc-list"></ol>
+          <div class="arc-spacer"></div>
+          <div class="arc-btns c-green" id="arc-btns-game">
+            <button type="button" class="arc-btn" id="arc-rein">REINICIAR</button>
+            <button type="button" class="arc-btn" id="arc-menu">MENU</button>
+          </div>
+          <div class="arc-btns c-green" id="arc-btns-menu">
+            <button type="button" class="arc-btn" id="arc-back">VOLVER</button>
+          </div>
+        </div>
+
+        <div class="arc-view hidden" id="arc-init-view">
+          <div class="arc-spacer"></div>
+          <div class="arc-coins neon">
+            <div class="c-yellow blink">GREAT SCORE</div>
+            <div class="c-blue">ENTER YOUR INITIALS</div>
+          </div>
+          <div class="arc-title c-red neon" id="arc-rank">RANK 1</div>
+          <div class="arc-letters c-yellow neon" id="arc-letters">
+            <div class="arc-letter" data-i="0">A</div>
+            <div class="arc-letter" data-i="1">A</div>
+            <div class="arc-letter" data-i="2">A</div>
+          </div>
+          <div class="arc-ctrl c-blue">
+            <button type="button" class="arc-btn" data-act="back" aria-label="Letra anterior">&#9664;</button>
+            <button type="button" class="arc-btn" data-act="up" aria-label="Subir letra">&#9650;</button>
+            <button type="button" class="arc-btn" data-act="down" aria-label="Bajar letra">&#9660;</button>
+            <button type="button" class="arc-btn c-yellow" data-act="ok" aria-label="Confirmar letra">OK</button>
+          </div>
+          <div class="arc-help c-green neon">&#9650;&#9660; ELIGE LETRA<br>OK CONFIRMA</div>
+          <div class="arc-spacer"></div>
+        </div>
+
+        <div class="arc-foot c-green neon">SNAKE<br>&copy; 2026 JORGE MAZU &middot; V1.1.0</div>
+      </div>
+    </div>
   </div>
-  <script src="engine.js"></script>
+  <script src="engine.js?v=1.1.0"></script>
+  <script src="scores.js?v=1.1.0"></script>
   <script>
     (function () {
       "use strict";
       var C = window.SnakeCore;
+      var S = window.SnakeScores;
       var KEYS = { velocidad: "snake-nokia-best-velocidad", crecimiento: "snake-nokia-best-crecimiento" };
       var canvas = document.getElementById("board");
       var ctx = canvas.getContext("2d");
@@ -273,18 +449,24 @@
       var overMsg = document.getElementById("over-msg");
 
       var state = null;
-      var phase = "menu"; /* menu | play | pause | over */
+      var phase = "menu"; /* menu | play | pause | over | initials | scores */
       var timer = null;
       var swipe = null;
       var cell = 16;
       var pad = 2;
 
       function bestOf(mode) {
-        var n = parseInt(localStorage.getItem(KEYS[mode]) || "0", 10);
-        return isNaN(n) ? 0 : n;
+        var n = 0;
+        try { n = parseInt(localStorage.getItem(KEYS[mode]) || "0", 10); } catch (e) { n = 0; }
+        if (isNaN(n) || n < 0) n = 0;
+        var top = S.load(mode);
+        if (top.length && top[0].score > n) n = top[0].score;
+        return n;
       }
       function saveBest(mode, score) {
-        if (score > bestOf(mode)) localStorage.setItem(KEYS[mode], String(score));
+        try {
+          if (score > bestOf(mode)) localStorage.setItem(KEYS[mode], String(score));
+        } catch (e) { /* storage lleno o bloqueado */ }
       }
       function refreshMenuRecords() {
         document.getElementById("rec-vel").textContent = "Récord: " + bestOf("velocidad");
@@ -399,7 +581,13 @@
         stopLoop();
         phase = "over";
         saveBest(state.mode, state.score);
+        lastScore = state.score;
         updateHud();
+        if (S.qualifies(S.load(state.mode), state.score)) {
+          pauseOv.classList.add("hidden");
+          openInitials(state.mode, state.score);
+          return;
+        }
         overTitle.textContent = won ? "¡GANASTE!" : "SE ACABÓ";
         overMsg.textContent = "Puntos: " + state.score + "   Récord: " + bestOf(state.mode);
         overOv.classList.remove("hidden");
@@ -427,6 +615,222 @@
         if (phase === "pause") resumeGame();
         if (phase !== "play" || !state) return;
         C.requestDir(state, dir);
+      }
+
+
+      /* ===== v1.1.0 · TOP SCORES arcade ===== */
+      var arcade = document.getElementById("arcade");
+      var arcTable = document.getElementById("arc-table-view");
+      var arcInit = document.getElementById("arc-init-view");
+      var arcList = document.getElementById("arc-list");
+      var arcScore = document.getElementById("arc-score");
+      var arcMode = document.getElementById("arc-mode");
+      var arcRank = document.getElementById("arc-rank");
+      var arcBtnsGame = document.getElementById("arc-btns-game");
+      var arcBtnsMenu = document.getElementById("arc-btns-menu");
+      var letterEls = document.querySelectorAll("#arc-letters .arc-letter");
+      var tabEls = document.querySelectorAll(".arc-tabs [data-tab]");
+      var MODE_LABEL = { velocidad: "VELOCIDAD", crecimiento: "CRECIMIENTO" };
+      var lastScore = 0;
+      var arc = { mode: "velocidad", fromMenu: false, highlight: -1, letters: ["A", "A", "A"], pos: 0, score: 0, readyAt: 0 };
+      var arcSwipe = null;
+
+      function fmt(n) {
+        return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      }
+
+      (function makeStars() {
+        var box = document.getElementById("stars");
+        var frag = document.createDocumentFragment();
+        var i;
+        for (i = 0; i < 70; i++) {
+          var st = document.createElement("span");
+          st.className = "star" + (Math.random() < 0.55 ? " s1" : "");
+          st.style.left = (Math.random() * 100).toFixed(2) + "%";
+          st.style.top = (Math.random() * 100).toFixed(2) + "%";
+          st.style.animationDuration = (2 + Math.random() * 4).toFixed(2) + "s";
+          st.style.animationDelay = (-Math.random() * 6).toFixed(2) + "s";
+          frag.appendChild(st);
+        }
+        box.appendChild(frag);
+      })();
+
+      function renderTable() {
+        var list = S.load(arc.mode);
+        var html = "";
+        var i;
+        for (i = 0; i < S.MAX; i++) {
+          var e = list[i];
+          var cls = !e ? "empty" : (i === arc.highlight ? "new blink-fast" : "");
+          html += '<li class="' + cls + '"><span class="rk">' + (i + 1) + '</span>' +
+            '<span class="in">' + (e ? e.initials : "---") + '</span>' +
+            '<span class="sc">' + fmt(e ? e.score : 0) + '</span></li>';
+        }
+        arcList.innerHTML = html;
+        arcMode.textContent = MODE_LABEL[arc.mode];
+        var t;
+        for (t = 0; t < tabEls.length; t++) {
+          tabEls[t].classList.toggle("on", tabEls[t].getAttribute("data-tab") === arc.mode);
+        }
+      }
+
+      function showArcade() {
+        arcade.classList.remove("hidden");
+        arc.readyAt = Date.now() + 450; /* evita que el último swipe de la partida cambie letras */
+      }
+      function hideArcade() {
+        arcade.classList.add("hidden");
+      }
+
+      function openScores(mode, fromMenu, highlight) {
+        stopLoop();
+        arc.mode = mode;
+        arc.fromMenu = !!fromMenu;
+        arc.highlight = typeof highlight === "number" ? highlight : -1;
+        phase = "scores";
+        arcScore.textContent = fmt(lastScore);
+        arcInit.classList.add("hidden");
+        arcTable.classList.remove("hidden");
+        arcBtnsGame.style.display = arc.fromMenu ? "none" : "";
+        arcBtnsMenu.style.display = arc.fromMenu ? "" : "none";
+        renderTable();
+        showArcade();
+      }
+
+      function renderLetters() {
+        var i;
+        for (i = 0; i < letterEls.length; i++) {
+          letterEls[i].textContent = arc.letters[i];
+          letterEls[i].classList.toggle("cur", i === arc.pos);
+          letterEls[i].classList.toggle("blink", i === arc.pos);
+          letterEls[i].classList.toggle("done", i < arc.pos);
+        }
+      }
+
+      function openInitials(mode, score) {
+        stopLoop();
+        phase = "initials";
+        arc.mode = mode;
+        arc.score = score;
+        arc.pos = 0;
+        arc.letters = S.lastInitials().split("");
+        var probe = S.insert(S.load(mode), "AAA", score);
+        arcRank.textContent = "RANK " + (probe.rank + 1);
+        arcScore.textContent = fmt(score);
+        arcMode.textContent = MODE_LABEL[mode];
+        arcTable.classList.add("hidden");
+        arcInit.classList.remove("hidden");
+        renderLetters();
+        showArcade();
+      }
+
+      function initAct(act) {
+        if (phase !== "initials" || Date.now() < arc.readyAt) return;
+        if (act === "up") arc.letters[arc.pos] = S.cycleLetter(arc.letters[arc.pos], 1);
+        else if (act === "down") arc.letters[arc.pos] = S.cycleLetter(arc.letters[arc.pos], -1);
+        else if (act === "back") { if (arc.pos > 0) arc.pos -= 1; }
+        else if (act === "ok") {
+          if (arc.pos < 2) arc.pos += 1;
+          else { submitInitials(); return; }
+        }
+        renderLetters();
+      }
+
+      function setLetter(ch) {
+        if (phase !== "initials" || Date.now() < arc.readyAt) return;
+        arc.letters[arc.pos] = ch;
+        initAct("ok");
+      }
+
+      function submitInitials() {
+        var res = S.add(arc.mode, arc.letters.join(""), arc.score);
+        openScores(arc.mode, false, res.rank);
+      }
+
+      function closeScoresToMenu() { hideArcade(); showMenu(); }
+      function closeScoresRestart() {
+        var mode = arc.mode;
+        hideArcade();
+        if (state) startGame(state.mode); else startGame(mode);
+      }
+
+      document.getElementById("btn-top").addEventListener("click", function () {
+        openScores("velocidad", true, -1);
+      });
+      document.getElementById("btn-top-over").addEventListener("click", function () {
+        if (state) { overOv.classList.add("hidden"); openScores(state.mode, false, -1); }
+      });
+      document.getElementById("arc-rein").addEventListener("click", closeScoresRestart);
+      document.getElementById("arc-menu").addEventListener("click", closeScoresToMenu);
+      document.getElementById("arc-back").addEventListener("click", function () {
+        hideArcade();
+        phase = "menu";
+      });
+      var ti;
+      for (ti = 0; ti < tabEls.length; ti++) {
+        tabEls[ti].addEventListener("click", function () {
+          var m = this.getAttribute("data-tab");
+          if (m !== arc.mode) { arc.mode = m; arc.highlight = -1; renderTable(); }
+        });
+      }
+      var ctrlBtns = document.querySelectorAll(".arc-ctrl [data-act]");
+      for (ti = 0; ti < ctrlBtns.length; ti++) {
+        ctrlBtns[ti].addEventListener("pointerdown", function (ev) {
+          ev.preventDefault();
+          initAct(this.getAttribute("data-act"));
+        });
+      }
+      for (ti = 0; ti < letterEls.length; ti++) {
+        letterEls[ti].addEventListener("pointerdown", function () {
+          if (phase !== "initials" || Date.now() < arc.readyAt) return;
+          var i = parseInt(this.getAttribute("data-i"), 10);
+          if (i <= arc.pos) { arc.pos = i; renderLetters(); }
+        });
+      }
+      arcade.addEventListener("touchstart", function (ev) {
+        if (ev.touches && ev.touches.length > 1) return;
+        var t = ev.touches[0];
+        arcSwipe = { x: t.clientX, y: t.clientY };
+      }, { passive: true });
+      arcade.addEventListener("touchend", function (ev) {
+        if (!arcSwipe || phase !== "initials") { arcSwipe = null; return; }
+        var t = ev.changedTouches && ev.changedTouches[0];
+        if (!t) { arcSwipe = null; return; }
+        var dx = t.clientX - arcSwipe.x;
+        var dy = t.clientY - arcSwipe.y;
+        arcSwipe = null;
+        if (Math.abs(dx) < 30 && Math.abs(dy) < 30) return;
+        if (Math.abs(dy) >= Math.abs(dx)) initAct(dy < 0 ? "up" : "down");
+        else initAct(dx > 0 ? "ok" : "back");
+      }, { passive: true });
+
+      function arcadeKey(ev) {
+        var k = ev.key;
+        if (phase === "initials") {
+          ev.preventDefault();
+          if (k === "ArrowUp") initAct("up");
+          else if (k === "ArrowDown") initAct("down");
+          else if (k === "ArrowLeft" || k === "Backspace") initAct("back");
+          else if (k === "ArrowRight" || k === "Enter" || k === " ") initAct("ok");
+          else if (k && k.length === 1 && /[a-z]/i.test(k)) setLetter(k.toUpperCase());
+          return true;
+        }
+        if (phase === "scores") {
+          if (k === "ArrowLeft" || k === "ArrowRight") {
+            ev.preventDefault();
+            arc.mode = arc.mode === "velocidad" ? "crecimiento" : "velocidad";
+            arc.highlight = -1;
+            renderTable();
+          } else if (k === "Enter" || k === "r" || k === "R") {
+            ev.preventDefault();
+            if (arc.fromMenu) { hideArcade(); phase = "menu"; } else closeScoresRestart();
+          } else if (k === "Escape") {
+            ev.preventDefault();
+            if (arc.fromMenu) { hideArcade(); phase = "menu"; } else closeScoresToMenu();
+          }
+          return true;
+        }
+        return false;
       }
 
       document.getElementById("btn-vel").addEventListener("click", function () { startGame("velocidad"); });
@@ -469,6 +873,7 @@
       wrap.addEventListener("touchend", onSwipeEnd, { passive: true });
 
       document.addEventListener("keydown", function (ev) {
+        if (arcadeKey(ev)) return;
         var k = ev.key;
         var map = {
           ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right",
