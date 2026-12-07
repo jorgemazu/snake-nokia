@@ -1,4 +1,4 @@
-/* Snake Nokia v1.1.0 — TOP SCORES estilo arcade (3 letras + puntaje), guardado en localStorage */
+/* Snake Nokia v1.2.0 — TOP SCORES estilo arcade (3 letras + puntaje), copia local en localStorage (la tabla global está en cloud.js) */
 (function (root) {
   "use strict";
 

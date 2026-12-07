@@ -1,0 +1,7 @@
+{
+  "indexes": [
+    {"collectionGroup":"scores_velocidad","queryScope":"COLLECTION","fields":[{"fieldPath":"score","order":"DESCENDING"},{"fieldPath":"ts","order":"ASCENDING"}]},
+    {"collectionGroup":"scores_crecimiento","queryScope":"COLLECTION","fields":[{"fieldPath":"score","order":"DESCENDING"},{"fieldPath":"ts","order":"ASCENDING"}]}
+  ],
+  "fieldOverrides": []
+}
