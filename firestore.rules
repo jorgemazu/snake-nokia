@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Un doc válido: name (3 letras A-Z), score (int 1..999999) y ts == hora del servidor. Nada más.
+    function validScore(id, d, now) {
+      return id.matches('^[A-Za-z0-9]{1,40}$')
+        && d.keys().hasOnly(['name', 'score', 'ts'])
+        && d.keys().hasAll(['name', 'score', 'ts'])
+        && d.name is string
+        && d.name.matches('^[A-Z]{3}$')
+        && d.score is int
+        && d.score >= 1
+        && d.score <= 999999
+        && d.ts is timestamp
+        && d.ts == now;
+    }
+
+    // Una tabla por modo de juego (el esquema de cada doc es el mismo)
+    match /scores_velocidad/{scoreId} {
+      allow get: if true;
+      allow list: if request.query.limit <= 100;
+      allow create: if validScore(scoreId, request.resource.data, request.time);
+      allow update, delete: if false;
+    }
+    match /scores_crecimiento/{scoreId} {
+      allow get: if true;
+      allow list: if request.query.limit <= 100;
+      allow create: if validScore(scoreId, request.resource.data, request.time);
+      allow update, delete: if false;
+    }
+
+    // Todo lo demás, denegado
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
